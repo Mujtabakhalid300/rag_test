@@ -13,11 +13,11 @@ from llama_index.core import VectorStoreIndex, Document
 from llama_index.llms.ollama import Ollama
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.vector_stores.faiss import FaissVectorStore
+from llama_index.retrievers.bm25 import BM25Retriever
 from llama_index.core.storage.storage_context import StorageContext
 from llama_index.core.node_parser import SentenceSplitter
 from llama_index.core import Settings
 from llama_index.core.indices.postprocessor import SentenceTransformerRerank
-from llama_index.retrievers.bm25 import BM25Retriever
 
 # ---------------- Document Loaders ----------------
 def load_txt_md(file_path):

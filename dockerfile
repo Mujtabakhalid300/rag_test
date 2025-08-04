@@ -1,17 +1,18 @@
 # Use lightweight Python 3.12 image
 FROM python:3.12-slim
 
-# Set working directory
-WORKDIR /app
+# Install essential system packages
+RUN apt-get update && apt-get install -y \
+    iproute2 \
+    curl \
+    iputils-ping \
+    bash \
+    && rm -rf /var/lib/apt/lists/*
 
-# Copy all Python files into the container
+WORKDIR /app
 COPY . .
 
-# Install Python dependencies if requirements.txt exists
 RUN if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi
 
-# Set environment variable to access Ollama on host
-ENV OLLAMA_HOST=http://host.docker.internal:11434
-
-# Default command to run your main script
-CMD ["python", "rag_ollama.py"]
+# Default command to run bash shell instead of your script
+CMD ["bash"]
